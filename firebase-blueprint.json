@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the application (customer, seller, or admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user's unique ID." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "photoURL": { "type": "string", "description": "The user's profile picture URL." },
+        "role": { "type": "string", "enum": ["admin", "seller", "customer"], "description": "The user's role." },
+        "createdAt": { "type": "timestamp", "description": "When the user account was created." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product listed by a seller.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The product's unique ID." },
+        "sellerId": { "type": "string", "description": "The UID of the seller who listed the product." },
+        "name": { "type": "string", "description": "The name of the product." },
+        "weight": { "type": "string", "description": "The weight or quantity of the product." },
+        "price": { "type": "number", "description": "The price of the product." },
+        "category": { "type": "string", "description": "The category of the product." },
+        "imageUrl": { "type": "string", "description": "The URL of the product's image." },
+        "createdAt": { "type": "timestamp", "description": "When the product was listed." }
+      },
+      "required": ["sellerId", "name", "price", "category", "imageUrl"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "An order placed by a customer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The order's unique ID." },
+        "customerId": { "type": "string", "description": "The UID of the customer who placed the order." },
+        "sellerIds": { "type": "array", "items": { "type": "string" }, "description": "List of seller UIDs involved in this order." },
+        "items": { "type": "string", "description": "JSON stringified array of CartItem objects." },
+        "totalAmount": { "type": "number", "description": "Total amount of the order." },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "cancelled"], "description": "Current status of the order." },
+        "createdAt": { "type": "timestamp", "description": "When the order was placed." }
+      },
+      "required": ["customerId", "sellerIds", "items", "totalAmount", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles and roles."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Stores products listed by sellers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Stores customer orders."
+    }
+  }
+}

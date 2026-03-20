@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-body: "Be Vietnam Pro", "Inter", sans-serif;
+  
+  --color-primary: #bb0017;
+  --color-primary-container: #e2242a;
+  --color-secondary: #7c5800;
+  --color-secondary-container: #feb700;
+  --color-tertiary: #006b1b;
+  --color-surface: #faf9f8;
+  --color-surface-container: #eeeeed;
+  --color-surface-container-low: #f4f3f2;
+  --color-surface-container-high: #e9e8e7;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #5d3f3c;
+  --color-outline: #916f6b;
+  --color-outline-variant: #e6bdb9;
+  --color-whatsapp: #25D366;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+}
